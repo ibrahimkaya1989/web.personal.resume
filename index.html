@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İbrahim Kaya — Kıdemli Test Otomasyon Mühendisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<nav class="dock" id="dock">
+  <a class="dock-brand" href="#top">
+    <span class="dock-brand-mark">İK</span>
+  </a>
+  <ul class="dock-list">
+    <li><a href="#hakkimda" class="dock-link"><span class="dock-num">01</span><span data-i18n="nav.about">Hakkımda</span></a></li>
+    <li><a href="#deneyim" class="dock-link"><span class="dock-num">02</span><span data-i18n="nav.experience">Deneyim</span></a></li>
+    <li><a href="#yetenekler" class="dock-link"><span class="dock-num">03</span><span data-i18n="nav.skills">Yetenekler</span></a></li>
+    <li><a href="#egitim" class="dock-link"><span class="dock-num">04</span><span data-i18n="nav.education">Eğitim</span></a></li>
+    <li><a href="#iletisim" class="dock-link"><span class="dock-num">05</span><span data-i18n="nav.contact">İletişim</span></a></li>
+  </ul>
+
+  <div class="lang-switch" role="group" aria-label="Dil seçimi / Language selection">
+    <button class="lang-btn active" data-lang="tr" title="Türkçe">TR</button>
+    <button class="lang-btn" data-lang="en" title="English">EN</button>
+    <button class="lang-btn" data-lang="nl" title="Nederlands">NL</button>
+    <button class="lang-btn" data-lang="fr" title="Français">FR</button>
+    <button class="lang-btn" data-lang="es" title="Español">ES</button>
+    <button class="lang-btn" data-lang="pt-BR" title="Português (Brasil)">PT</button>
+  </div>
+
+  <a class="dock-status" href="#iletisim">
+    <span class="dot"></span> <span data-i18n="nav.status">Müsait</span>
+  </a>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="eyebrow" data-i18n="hero.eyebrow">@software-test-engineer · İstanbul, Türkiye</p>
+      <h1 class="hero-title">İbrahim Kaya</h1>
+      <p class="hero-role" data-i18n="hero.role">Kıdemli Test Otomasyon Mühendisi</p>
+      <p class="hero-desc" data-i18n="hero.desc">14+ yıldır e-ticaret, telekom ve fintek alanlarında yazılımların doğru
+        çalıştığını kanıtlayan test senaryoları yazıyor, otomasyon çatıları kuruyor ve
+        ekiplere bu işi öğretiyorum.</p>
+
+      <div class="terminal" id="terminal">
+        <div class="terminal-bar">
+          <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
+          <span class="terminal-title">career_suite.feature</span>
+        </div>
+        <div class="terminal-body" id="terminalBody" aria-live="polite"></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#deneyim" class="btn btn-primary" data-i18n="hero.cta1">Deneyimi Gör</a>
+        <a href="mailto:ibrahimkaya1989@windowslive.com" class="btn btn-ghost" data-i18n="hero.cta2">İletişime Geç</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">14+</span><span class="stat-label" data-i18n="hero.stat1">Yıl Deneyim</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label" data-i18n="hero.stat2">Şirket / Ekip</span></div>
+        <div class="stat"><span class="stat-num">25+</span><span class="stat-label" data-i18n="hero.stat3">Araç &amp; Teknoloji</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label" data-i18n="hero.stat4">Dil Seçeneği</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="hakkimda">
+    <p class="section-eyebrow"><span class="dock-num">01</span><span data-i18n="nav.about">Hakkımda</span></p>
+    <h2 class="section-title" data-i18n="about.title">Kaliteyi ölçülebilir kılmak</h2>
+    <div class="about-grid">
+      <p class="about-text" data-i18n="about.text">
+        Kalite güvencesi ve yazılım testinde 14 yılı aşkın deneyime sahip, detaylara önem veren
+        bir Test Mühendisiyim. Manuel ve otomatik testler için test planlama, senaryo tasarımı ve
+        test yürütme konusunda uzmanım; çalışma alanlarım arasında e-ticaret, telekom ve fintek
+        yer alıyor. Hataları tespit edip belgelemek, çözüme kadar takip etmek ve ürün kalitesini
+        güvence altına almak günlük işimin merkezinde. Çapraz fonksiyonlu ekiplerle birlikte
+        çalışarak yüksek kaliteli yazılım ürünleri teslim ediyor, junior mühendislere birebir
+        mentorluk yaparak test otomasyonunu profesyonel bir disiplin olarak öğretiyorum.
+      </p>
+      <div class="about-side">
+        <div class="lang-card">
+          <p class="mini-label" data-i18n="about.langLabel">Konuştuğum Diller</p>
+          <ul class="lang-list">
+            <li><span data-i18n="about.lang1">Türkçe</span><span class="lang-bar"><i style="width:100%"></i></span></li>
+            <li><span data-i18n="about.lang2">İngilizce</span><span class="lang-bar"><i style="width:80%"></i></span></li>
+            <li><span data-i18n="about.lang3">Hollandaca</span><span class="lang-bar"><i style="width:45%"></i></span></li>
+          </ul>
+        </div>
+        <div class="lang-card">
+          <p class="mini-label" data-i18n="about.linksLabel">Bağlantılar</p>
+          <ul class="link-list">
+            <li><a href="https://www.linkedin.com/in/ibrahimkaya1989" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/ibrahimkaya1989" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://gitlab.com/ibrahimkaya1989" target="_blank" rel="noopener">GitLab ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="deneyim">
+    <p class="section-eyebrow"><span class="dock-num">02</span><span data-i18n="nav.experience">Deneyim</span></p>
+    <h2 class="section-title" data-i18n="experience.title">Test çalıştırma günlüğü</h2>
+    <p class="section-sub" data-i18n="experience.sub">En yeniden en eskiye, kariyerimdeki her rol bir test kaydı gibi.</p>
+
+    <div class="log">
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2022-08" data-end="present"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c1.role">Kıdemli Test Otomasyon Mühendisi</span> <span class="case-co">· Yazara</span></h3>
+        <p class="case-meta" data-i18n="exp.c1.meta">SoftPOS Uygulama Ekibi · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c1.b1">"SoftPOS" projesinin test otomasyonunu sıfırdan kurup bakımını üstlendi.</li>
+          <li data-i18n="exp.c1.b2">Windows, MacOS, Linux ve Ubuntu ortamlarında test altyapısı işletti.</li>
+          <li data-i18n="exp.c1.b3">Pair programming ve birebir mentorluklarla junior mühendislere otomasyon öğretti.</li>
+        </ul>
+        <div class="tags">
+          <span>@java</span><span>@selenium</span><span>@appium</span><span>@rest-assured</span>
+          <span>@testng</span><span>@cucumber</span><span>@postgresql</span><span>@jenkins</span>
+          <span>@microservices</span><span>@kibana</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2021-10" data-end="2022-08"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c2.role">Kıdemli Yazılım Test Otomasyon Mühendisi</span> <span class="case-co">· Vodafone</span></h3>
+        <p class="case-meta" data-i18n="exp.c2.meta">Mobil ve Web Test Otomasyon Ekibi · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c2.b1">Dijital Pazarlama, Online Self-Servis, CRM ve PRM sistemleri için Vodafone
+            projelerinin test otomasyonunu tamamladı.</li>
+          <li data-i18n="exp.c2.b2">Agile scrum ritüellerine (planlama, refinement, review, retrospektif) aktif katıldı.</li>
+          <li data-i18n="exp.c2.b3">Junior mühendislere pair programming ile otomasyon mühendisliği öğretti.</li>
+        </ul>
+        <div class="tags">
+          <span>@java</span><span>@selenium</span><span>@appium</span><span>@rest-assured</span>
+          <span>@oracle</span><span>@mssql</span><span>@mongodb</span><span>@junit</span>
+          <span>@openshift</span><span>@jenkins</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2018-06" data-end="2021-10"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c3.role">Yazılım QA Lead</span> <span class="case-co">· Vodafone</span></h3>
+        <p class="case-meta" data-i18n="exp.c3.meta">Payment Squad, Digital Asset Tribe · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c3.b1">API backend (mikroservisler), web ("Online Self-Servis") ve mobil ("Vodafone
+            Yanımda") için test senaryoları tasarlayıp hata raporladı.</li>
+          <li data-i18n="exp.c3.b2">Payment Systems Squad'da "Vodafone Yanımda" ve "Online Self-Servis" projelerini
+            başarıyla hayata geçirdi.</li>
+          <li data-i18n="exp.c3.b3">Pair testing ile junior mühendislere test disiplinini öğretti.</li>
+        </ul>
+        <div class="tags">
+          <span>@jira</span><span>@figma</span><span>@selenium</span><span>@appium</span>
+          <span>@rest-assured</span><span>@oracle</span><span>@mssql</span><span>@mongodb</span>
+          <span>@postman</span><span>@soap</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2015-07" data-end="2018-04"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c4.role">Kıdemli Yazılım Test Mühendisi</span> <span class="case-co">· Vodafone</span></h3>
+        <p class="case-meta" data-i18n="exp.c4.meta">İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c4.b1">Siebel CRM sistemi için test senaryoları oluşturdu, testleri yürüttü ve hataları
+            raporladı.</li>
+          <li data-i18n="exp.c4.b2">Teknik dokümantasyondan test senaryoları üretti.</li>
+          <li data-i18n="exp.c4.b3">Daily standup, sprint planlama, refinement ve retrospektiflere düzenli katıldı.</li>
+        </ul>
+        <div class="tags">
+          <span>@jira</span><span>@hp-alm</span><span>@oracle</span><span>@soap</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2014-11" data-end="2015-07"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c5.role">Yazılım Test Mühendisi</span> <span class="case-co">· Bilgera</span></h3>
+        <p class="case-meta" data-i18n="exp.c5.meta">Focus on Channel · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c5.b1">"Focus on Channel" için test senaryoları oluşturdu, testleri yürüttü ve hata
+            raporladı.</li>
+          <li data-i18n="exp.c5.b2">Geliştirme ekibiyle birlikte yeni özelliklerin başarıyla hayata geçirilmesine katkı
+            sağladı.</li>
+        </ul>
+        <div class="tags">
+          <span>@hp-alm</span><span>@mssql</span><span>@t-sql</span><span>@qlikview</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2009-10" data-end="2013-09"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c6.role">Yazılım Test Mühendisi</span> <span class="case-co">· Bedaş</span></h3>
+        <p class="case-meta" data-i18n="exp.c6.meta">Çağrı Merkezi Ürünleri · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c6.b1">Çağrı merkezi ürünleri için test senaryoları oluşturdu, testleri yürüttü ve hata
+            raporladı.</li>
+          <li data-i18n="exp.c6.b2">Test yürütme sonuçlarını belgeledi ve raporladı.</li>
+        </ul>
+        <div class="tags">
+          <span>@hp-alm</span><span>@mssql</span><span>@t-sql</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="yetenekler">
+    <p class="section-eyebrow"><span class="dock-num">03</span><span data-i18n="nav.skills">Yetenekler</span></p>
+    <h2 class="section-title" data-i18n="skills.title">Araç kutusu</h2>
+    <p class="section-sub" data-i18n="skills.sub">Etiketler Cucumber/Gherkin sözdizimine göre gruplanmıştır — her grup bir test paketi.</p>
+
+    <div class="skill-grid">
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat1">@test-otomasyonu</p>
+        <div class="tags">
+          <span>Selenium</span><span>Appium</span><span>Playwright</span><span>Cypress</span>
+          <span>Cucumber</span><span>Gherkin</span><span>TestNG</span><span>Rest Assured</span>
+          <span>Postman</span><span>Newman</span><span>Charles Proxy</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat2">@diller</p>
+        <div class="tags">
+          <span>Java</span><span>JavaScript</span><span>SQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat3">@veritabanlari</p>
+        <div class="tags">
+          <span>Oracle</span><span>MSSQL</span><span>MongoDB</span><span>Firebase</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat4">@devops-ci-cd</p>
+        <div class="tags">
+          <span>Jenkins</span><span>Linux</span><span>Kibana</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat5">@qa-proje-yonetimi</p>
+        <div class="tags">
+          <span>Jira</span><span>TestRail</span><span>Figma</span><span>Zeplin</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat6">@protokoller</p>
+        <div class="tags">
+          <span>SOAP</span><span>REST API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="egitim">
+    <p class="section-eyebrow"><span class="dock-num">04</span><span data-i18n="nav.education">Eğitim</span></p>
+    <h2 class="section-title" data-i18n="education.title">Öğrenim geçmişi</h2>
+
+    <div class="edu-list">
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d1.degree">Yüksek Lisans</span> <span class="edu-year">· 2019</span></p>
+        <p class="edu-school">Ahmet Yesevi Üniversitesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d1.field">Yönetim Bilişim Sistemleri</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d2.degree">Lisans</span> <span class="edu-year">· 2013</span></p>
+        <p class="edu-school">Anadolu Üniversitesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d2.field">İşletme Yönetimi</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d3.degree">Önlisans</span> <span class="edu-year">· 2010</span></p>
+        <p class="edu-school">İstanbul Üniversitesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d3.field">Bilgisayar Programcılığı</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d4.degree">Lise Diploması</span> <span class="edu-year">· 2006</span></p>
+        <p class="edu-school">Şişli Endüstri Meslek Lisesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d4.field">Bilgisayar Yazılımı</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="iletisim">
+    <p class="section-eyebrow"><span class="dock-num">05</span><span data-i18n="nav.contact">İletişim</span></p>
+    <h2 class="section-title" data-i18n="contact.title">Bir sonraki test paketine geçelim</h2>
+    <p class="section-sub" data-i18n="contact.sub">Yeni bir rol, proje veya sadece bir sohbet için ulaşın — genelde hızlı dönüş yaparım.</p>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:ibrahimkaya1989@windowslive.com">
+        <span class="mini-label" data-i18n="contact.emailLabel">E-posta</span>
+        <span class="contact-value">ibrahimkaya1989@windowslive.com</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/ibrahimkaya1989" target="_blank" rel="noopener">
+        <span class="mini-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+        <span class="contact-value">/in/ibrahimkaya1989 ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 İbrahim Kaya · <span class="chip chip-pass footer-chip">BUILD: PASSING</span></p>
+  </footer>
+
+</main>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

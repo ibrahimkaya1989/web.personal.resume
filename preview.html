@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İbrahim Kaya — Kıdemli Test Otomasyon Mühendisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root {
+  --bg: #0D1B1E;
+  --surface: #142A2E;
+  --surface-2: #182F33;
+  --border: #24444A;
+  --text: #EAF2EF;
+  --text-muted: #8FADA7;
+  --text-dim: #5E7B76;
+  --pass: #4ADE95;
+  --pass-dim: #1F4A38;
+  --amber: #F2B94D;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --dock-w: 220px;
+  --max-w: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-attachment: fixed;
+  background-color: var(--bg);
+}
+
+/* subtle grid overlay only shows near top, fade it via a mask on hero */
+body {
+  background-image: none;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+::selection { background: var(--pass); color: #06120E; }
+
+:focus-visible {
+  outline: 2px solid var(--pass);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===== Layout shell ===== */
+main {
+  margin-left: var(--dock-w);
+  padding: 0 6vw 0 6vw;
+}
+
+.section {
+  max-width: var(--max-w);
+  padding: 96px 0 40px;
+  border-top: 1px solid var(--border);
+}
+
+.section:first-of-type { border-top: none; }
+
+/* ===== Dock nav ===== */
+.dock {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--dock-w);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px;
+  z-index: 100;
+  background: var(--bg);
+}
+
+.dock-brand {
+  display: inline-flex;
+  width: 44px; height: 44px;
+  align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--pass);
+  margin-bottom: 56px;
+}
+
+.dock-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+.dock-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  transition: color .15s ease, background .15s ease;
+}
+
+.dock-link:hover, .dock-link.active {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.dock-link.active { color: var(--pass); }
+
+.dock-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  width: 20px;
+}
+
+.dock-link.active .dock-num { color: var(--pass); }
+
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 20px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.lang-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.lang-btn:hover { color: var(--text); border-color: var(--text-dim); }
+
+.lang-btn.active {
+  color: var(--pass);
+  border-color: var(--pass);
+  background: var(--pass-dim);
+}
+
+.dock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 16px;
+}
+
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--pass);
+  box-shadow: 0 0 0 3px var(--pass-dim);
+}
+
+.nav-toggle {
+  display: none;
+  position: fixed;
+  top: 16px; right: 16px;
+  z-index: 200;
+  width: 42px; height: 42px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.nav-toggle span { width: 18px; height: 2px; background: var(--text); border-radius: 2px; }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 80px;
+}
+
+.hero-inner { max-width: var(--max-w); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  color: var(--pass);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 20px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  color: var(--text-muted);
+  margin: 10px 0 24px;
+  font-weight: 500;
+}
+
+.hero-desc {
+  max-width: 60ch;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  margin: 0 0 40px;
+}
+
+/* Terminal */
+.terminal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 620px;
+  margin-bottom: 40px;
+  box-shadow: 0 20px 60px -30px rgba(0,0,0,0.6);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.tb-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tb-dot.red { background: #E5716A; }
+.tb-dot.yellow { background: var(--amber); }
+.tb-dot.green { background: var(--pass); }
+
+.terminal-title {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.terminal-body {
+  padding: 20px 18px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  min-height: 168px;
+  white-space: pre-wrap;
+}
+
+.terminal-body .ln { display: block; min-height: 1.5em; }
+.terminal-body .prompt { color: var(--amber); }
+.terminal-body .out { color: var(--text-muted); }
+.terminal-body .ok { color: var(--pass); }
+.terminal-body .cursor {
+  display: inline-block;
+  width: 7px; height: 1em;
+  background: var(--pass);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-actions { display: flex; gap: 14px; margin-bottom: 56px; flex-wrap: wrap; }
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  padding: 13px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary { background: var(--pass); color: #06120E; border-color: var(--pass); font-weight: 600; }
+.btn-primary:hover { background: #5EE8A6; }
+
+.btn-ghost { color: var(--text); }
+.btn-ghost:hover { border-color: var(--pass); color: var(--pass); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 40px;
+}
+
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--pass); }
+.stat-label { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ===== Section headers ===== */
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin: 0 0 10px;
+}
+.section-eyebrow .dock-num { color: var(--pass); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.section-sub { color: var(--text-muted); max-width: 60ch; margin: 0 0 44px; }
+
+/* ===== About ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about-text { color: var(--text-muted); font-size: 1.02rem; }
+
+.about-side { display: flex; flex-direction: column; gap: 20px; }
+
+.lang-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.mini-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin: 0 0 14px;
+}
+
+.lang-list { display: flex; flex-direction: column; gap: 12px; }
+.lang-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.88rem; }
+.lang-bar { flex: 1; max-width: 110px; height: 5px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.lang-bar i { display: block; height: 100%; background: var(--pass); }
+
+.link-list { display: flex; flex-direction: column; gap: 10px; }
+.link-list a { font-family: var(--font-mono); font-size: 0.86rem; color: var(--text-muted); transition: color .15s ease; }
+.link-list a:hover { color: var(--pass); }
+
+/* ===== Experience log ===== */
+.log { display: flex; flex-direction: column; gap: 20px; }
+
+.case {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px 28px;
+}
+
+.case-status { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.chip-pass { background: var(--pass-dim); color: var(--pass); }
+
+.case-duration { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
+
+.case-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.case-co { color: var(--text-muted); font-weight: 500; }
+
+.case-meta { color: var(--text-dim); font-size: 0.85rem; margin: 0 0 16px; }
+
+.case-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.case-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+.case-list li::before {
+  content: "✓";
+  position: absolute; left: 0; top: 0;
+  color: var(--pass);
+  font-size: 0.8rem;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--amber);
+  background: rgba(242, 185, 77, 0.08);
+  border: 1px solid rgba(242, 185, 77, 0.25);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+/* ===== Skills ===== */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.skill-cat {
+  font-family: var(--font-mono);
+  color: var(--pass);
+  font-size: 0.84rem;
+  margin: 0 0 14px;
+}
+
+/* ===== Education ===== */
+.edu-list { display: flex; flex-direction: column; }
+
+.edu-item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1.2fr;
+  gap: 16px;
+  align-items: baseline;
+}
+.edu-item:last-child { border-bottom: none; }
+
+.edu-degree { font-family: var(--font-display); font-weight: 600; margin: 0; }
+.edu-year { font-family: var(--font-mono); color: var(--text-dim); font-weight: 400; font-size: 0.85rem; }
+.edu-school { margin: 0; color: var(--text); }
+.edu-field { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+
+/* ===== Contact ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+a.contact-card:hover { border-color: var(--pass); transform: translateY(-2px); }
+
+.contact-value { font-family: var(--font-mono); font-size: 0.95rem; }
+
+.footer {
+  max-width: var(--max-w);
+  padding: 32px 0 64px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+}
+.footer-chip { margin-left: 6px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 980px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .edu-item { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (max-width: 760px) {
+  :root { --dock-w: 0px; }
+  .nav-toggle { display: flex; }
+  .dock {
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    width: 78vw;
+    max-width: 300px;
+    box-shadow: 20px 0 40px rgba(0,0,0,0.4);
+  }
+  .dock.open { transform: translateX(0); }
+  main { margin-left: 0; padding: 0 6vw; }
+  .hero { padding-top: 110px; }
+  .hero-stats { grid-template-columns: repeat(2, auto); row-gap: 24px; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<nav class="dock" id="dock">
+  <a class="dock-brand" href="#top">
+    <span class="dock-brand-mark">İK</span>
+  </a>
+  <ul class="dock-list">
+    <li><a href="#hakkimda" class="dock-link"><span class="dock-num">01</span><span data-i18n="nav.about">Hakkımda</span></a></li>
+    <li><a href="#deneyim" class="dock-link"><span class="dock-num">02</span><span data-i18n="nav.experience">Deneyim</span></a></li>
+    <li><a href="#yetenekler" class="dock-link"><span class="dock-num">03</span><span data-i18n="nav.skills">Yetenekler</span></a></li>
+    <li><a href="#egitim" class="dock-link"><span class="dock-num">04</span><span data-i18n="nav.education">Eğitim</span></a></li>
+    <li><a href="#iletisim" class="dock-link"><span class="dock-num">05</span><span data-i18n="nav.contact">İletişim</span></a></li>
+  </ul>
+
+  <div class="lang-switch" role="group" aria-label="Dil seçimi / Language selection">
+    <button class="lang-btn active" data-lang="tr" title="Türkçe">TR</button>
+    <button class="lang-btn" data-lang="en" title="English">EN</button>
+    <button class="lang-btn" data-lang="nl" title="Nederlands">NL</button>
+    <button class="lang-btn" data-lang="fr" title="Français">FR</button>
+    <button class="lang-btn" data-lang="es" title="Español">ES</button>
+    <button class="lang-btn" data-lang="pt-BR" title="Português (Brasil)">PT</button>
+  </div>
+
+  <a class="dock-status" href="#iletisim">
+    <span class="dot"></span> <span data-i18n="nav.status">Müsait</span>
+  </a>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="eyebrow" data-i18n="hero.eyebrow">@software-test-engineer · İstanbul, Türkiye</p>
+      <h1 class="hero-title">İbrahim Kaya</h1>
+      <p class="hero-role" data-i18n="hero.role">Kıdemli Test Otomasyon Mühendisi</p>
+      <p class="hero-desc" data-i18n="hero.desc">14+ yıldır e-ticaret, telekom ve fintek alanlarında yazılımların doğru
+        çalıştığını kanıtlayan test senaryoları yazıyor, otomasyon çatıları kuruyor ve
+        ekiplere bu işi öğretiyorum.</p>
+
+      <div class="terminal" id="terminal">
+        <div class="terminal-bar">
+          <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
+          <span class="terminal-title">career_suite.feature</span>
+        </div>
+        <div class="terminal-body" id="terminalBody" aria-live="polite"></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#deneyim" class="btn btn-primary" data-i18n="hero.cta1">Deneyimi Gör</a>
+        <a href="mailto:ibrahimkaya1989@windowslive.com" class="btn btn-ghost" data-i18n="hero.cta2">İletişime Geç</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">14+</span><span class="stat-label" data-i18n="hero.stat1">Yıl Deneyim</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label" data-i18n="hero.stat2">Şirket / Ekip</span></div>
+        <div class="stat"><span class="stat-num">25+</span><span class="stat-label" data-i18n="hero.stat3">Araç &amp; Teknoloji</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label" data-i18n="hero.stat4">Dil Seçeneği</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="hakkimda">
+    <p class="section-eyebrow"><span class="dock-num">01</span><span data-i18n="nav.about">Hakkımda</span></p>
+    <h2 class="section-title" data-i18n="about.title">Kaliteyi ölçülebilir kılmak</h2>
+    <div class="about-grid">
+      <p class="about-text" data-i18n="about.text">
+        Kalite güvencesi ve yazılım testinde 14 yılı aşkın deneyime sahip, detaylara önem veren
+        bir Test Mühendisiyim. Manuel ve otomatik testler için test planlama, senaryo tasarımı ve
+        test yürütme konusunda uzmanım; çalışma alanlarım arasında e-ticaret, telekom ve fintek
+        yer alıyor. Hataları tespit edip belgelemek, çözüme kadar takip etmek ve ürün kalitesini
+        güvence altına almak günlük işimin merkezinde. Çapraz fonksiyonlu ekiplerle birlikte
+        çalışarak yüksek kaliteli yazılım ürünleri teslim ediyor, junior mühendislere birebir
+        mentorluk yaparak test otomasyonunu profesyonel bir disiplin olarak öğretiyorum.
+      </p>
+      <div class="about-side">
+        <div class="lang-card">
+          <p class="mini-label" data-i18n="about.langLabel">Konuştuğum Diller</p>
+          <ul class="lang-list">
+            <li><span data-i18n="about.lang1">Türkçe</span><span class="lang-bar"><i style="width:100%"></i></span></li>
+            <li><span data-i18n="about.lang2">İngilizce</span><span class="lang-bar"><i style="width:80%"></i></span></li>
+            <li><span data-i18n="about.lang3">Hollandaca</span><span class="lang-bar"><i style="width:45%"></i></span></li>
+          </ul>
+        </div>
+        <div class="lang-card">
+          <p class="mini-label" data-i18n="about.linksLabel">Bağlantılar</p>
+          <ul class="link-list">
+            <li><a href="https://www.linkedin.com/in/ibrahimkaya1989" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/ibrahimkaya1989" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://gitlab.com/ibrahimkaya1989" target="_blank" rel="noopener">GitLab ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="deneyim">
+    <p class="section-eyebrow"><span class="dock-num">02</span><span data-i18n="nav.experience">Deneyim</span></p>
+    <h2 class="section-title" data-i18n="experience.title">Test çalıştırma günlüğü</h2>
+    <p class="section-sub" data-i18n="experience.sub">En yeniden en eskiye, kariyerimdeki her rol bir test kaydı gibi.</p>
+
+    <div class="log">
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2022-08" data-end="present"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c1.role">Kıdemli Test Otomasyon Mühendisi</span> <span class="case-co">· Yazara</span></h3>
+        <p class="case-meta" data-i18n="exp.c1.meta">SoftPOS Uygulama Ekibi · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c1.b1">"SoftPOS" projesinin test otomasyonunu sıfırdan kurup bakımını üstlendi.</li>
+          <li data-i18n="exp.c1.b2">Windows, MacOS, Linux ve Ubuntu ortamlarında test altyapısı işletti.</li>
+          <li data-i18n="exp.c1.b3">Pair programming ve birebir mentorluklarla junior mühendislere otomasyon öğretti.</li>
+        </ul>
+        <div class="tags">
+          <span>@java</span><span>@selenium</span><span>@appium</span><span>@rest-assured</span>
+          <span>@testng</span><span>@cucumber</span><span>@postgresql</span><span>@jenkins</span>
+          <span>@microservices</span><span>@kibana</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2021-10" data-end="2022-08"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c2.role">Kıdemli Yazılım Test Otomasyon Mühendisi</span> <span class="case-co">· Vodafone</span></h3>
+        <p class="case-meta" data-i18n="exp.c2.meta">Mobil ve Web Test Otomasyon Ekibi · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c2.b1">Dijital Pazarlama, Online Self-Servis, CRM ve PRM sistemleri için Vodafone
+            projelerinin test otomasyonunu tamamladı.</li>
+          <li data-i18n="exp.c2.b2">Agile scrum ritüellerine (planlama, refinement, review, retrospektif) aktif katıldı.</li>
+          <li data-i18n="exp.c2.b3">Junior mühendislere pair programming ile otomasyon mühendisliği öğretti.</li>
+        </ul>
+        <div class="tags">
+          <span>@java</span><span>@selenium</span><span>@appium</span><span>@rest-assured</span>
+          <span>@oracle</span><span>@mssql</span><span>@mongodb</span><span>@junit</span>
+          <span>@openshift</span><span>@jenkins</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2018-06" data-end="2021-10"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c3.role">Yazılım QA Lead</span> <span class="case-co">· Vodafone</span></h3>
+        <p class="case-meta" data-i18n="exp.c3.meta">Payment Squad, Digital Asset Tribe · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c3.b1">API backend (mikroservisler), web ("Online Self-Servis") ve mobil ("Vodafone
+            Yanımda") için test senaryoları tasarlayıp hata raporladı.</li>
+          <li data-i18n="exp.c3.b2">Payment Systems Squad'da "Vodafone Yanımda" ve "Online Self-Servis" projelerini
+            başarıyla hayata geçirdi.</li>
+          <li data-i18n="exp.c3.b3">Pair testing ile junior mühendislere test disiplinini öğretti.</li>
+        </ul>
+        <div class="tags">
+          <span>@jira</span><span>@figma</span><span>@selenium</span><span>@appium</span>
+          <span>@rest-assured</span><span>@oracle</span><span>@mssql</span><span>@mongodb</span>
+          <span>@postman</span><span>@soap</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2015-07" data-end="2018-04"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c4.role">Kıdemli Yazılım Test Mühendisi</span> <span class="case-co">· Vodafone</span></h3>
+        <p class="case-meta" data-i18n="exp.c4.meta">İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c4.b1">Siebel CRM sistemi için test senaryoları oluşturdu, testleri yürüttü ve hataları
+            raporladı.</li>
+          <li data-i18n="exp.c4.b2">Teknik dokümantasyondan test senaryoları üretti.</li>
+          <li data-i18n="exp.c4.b3">Daily standup, sprint planlama, refinement ve retrospektiflere düzenli katıldı.</li>
+        </ul>
+        <div class="tags">
+          <span>@jira</span><span>@hp-alm</span><span>@oracle</span><span>@soap</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2014-11" data-end="2015-07"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c5.role">Yazılım Test Mühendisi</span> <span class="case-co">· Bilgera</span></h3>
+        <p class="case-meta" data-i18n="exp.c5.meta">Focus on Channel · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c5.b1">"Focus on Channel" için test senaryoları oluşturdu, testleri yürüttü ve hata
+            raporladı.</li>
+          <li data-i18n="exp.c5.b2">Geliştirme ekibiyle birlikte yeni özelliklerin başarıyla hayata geçirilmesine katkı
+            sağladı.</li>
+        </ul>
+        <div class="tags">
+          <span>@hp-alm</span><span>@mssql</span><span>@t-sql</span><span>@qlikview</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-status">
+          <span class="chip chip-pass">PASSED</span>
+          <span class="case-duration" data-start="2009-10" data-end="2013-09"></span>
+        </div>
+        <h3 class="case-title"><span data-i18n="exp.c6.role">Yazılım Test Mühendisi</span> <span class="case-co">· Bedaş</span></h3>
+        <p class="case-meta" data-i18n="exp.c6.meta">Çağrı Merkezi Ürünleri · İstanbul</p>
+        <ul class="case-list">
+          <li data-i18n="exp.c6.b1">Çağrı merkezi ürünleri için test senaryoları oluşturdu, testleri yürüttü ve hata
+            raporladı.</li>
+          <li data-i18n="exp.c6.b2">Test yürütme sonuçlarını belgeledi ve raporladı.</li>
+        </ul>
+        <div class="tags">
+          <span>@hp-alm</span><span>@mssql</span><span>@t-sql</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="yetenekler">
+    <p class="section-eyebrow"><span class="dock-num">03</span><span data-i18n="nav.skills">Yetenekler</span></p>
+    <h2 class="section-title" data-i18n="skills.title">Araç kutusu</h2>
+    <p class="section-sub" data-i18n="skills.sub">Etiketler Cucumber/Gherkin sözdizimine göre gruplanmıştır — her grup bir test paketi.</p>
+
+    <div class="skill-grid">
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat1">@test-otomasyonu</p>
+        <div class="tags">
+          <span>Selenium</span><span>Appium</span><span>Playwright</span><span>Cypress</span>
+          <span>Cucumber</span><span>Gherkin</span><span>TestNG</span><span>Rest Assured</span>
+          <span>Postman</span><span>Newman</span><span>Charles Proxy</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat2">@diller</p>
+        <div class="tags">
+          <span>Java</span><span>JavaScript</span><span>SQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat3">@veritabanlari</p>
+        <div class="tags">
+          <span>Oracle</span><span>MSSQL</span><span>MongoDB</span><span>Firebase</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat4">@devops-ci-cd</p>
+        <div class="tags">
+          <span>Jenkins</span><span>Linux</span><span>Kibana</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat5">@qa-proje-yonetimi</p>
+        <div class="tags">
+          <span>Jira</span><span>TestRail</span><span>Figma</span><span>Zeplin</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-cat" data-i18n="skills.cat6">@protokoller</p>
+        <div class="tags">
+          <span>SOAP</span><span>REST API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="egitim">
+    <p class="section-eyebrow"><span class="dock-num">04</span><span data-i18n="nav.education">Eğitim</span></p>
+    <h2 class="section-title" data-i18n="education.title">Öğrenim geçmişi</h2>
+
+    <div class="edu-list">
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d1.degree">Yüksek Lisans</span> <span class="edu-year">· 2019</span></p>
+        <p class="edu-school">Ahmet Yesevi Üniversitesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d1.field">Yönetim Bilişim Sistemleri</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d2.degree">Lisans</span> <span class="edu-year">· 2013</span></p>
+        <p class="edu-school">Anadolu Üniversitesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d2.field">İşletme Yönetimi</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d3.degree">Önlisans</span> <span class="edu-year">· 2010</span></p>
+        <p class="edu-school">İstanbul Üniversitesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d3.field">Bilgisayar Programcılığı</p>
+      </div>
+      <div class="edu-item">
+        <p class="edu-degree"><span data-i18n="edu.d4.degree">Lise Diploması</span> <span class="edu-year">· 2006</span></p>
+        <p class="edu-school">Şişli Endüstri Meslek Lisesi, <span data-i18n="city.istanbul">İstanbul</span></p>
+        <p class="edu-field" data-i18n="edu.d4.field">Bilgisayar Yazılımı</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="iletisim">
+    <p class="section-eyebrow"><span class="dock-num">05</span><span data-i18n="nav.contact">İletişim</span></p>
+    <h2 class="section-title" data-i18n="contact.title">Bir sonraki test paketine geçelim</h2>
+    <p class="section-sub" data-i18n="contact.sub">Yeni bir rol, proje veya sadece bir sohbet için ulaşın — genelde hızlı dönüş yaparım.</p>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:ibrahimkaya1989@windowslive.com">
+        <span class="mini-label" data-i18n="contact.emailLabel">E-posta</span>
+        <span class="contact-value">ibrahimkaya1989@windowslive.com</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/ibrahimkaya1989" target="_blank" rel="noopener">
+        <span class="mini-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+        <span class="contact-value">/in/ibrahimkaya1989 ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 İbrahim Kaya · <span class="chip chip-pass footer-chip">BUILD: PASSING</span></p>
+  </footer>
+
+</main>
+
+<script>
+// ===== i18n dictionary =====
+// Proper nouns, tech names, and the "PASSED" / "BUILD: PASSING" status chips
+// are intentionally left untranslated (same convention as real test reports).
+
+const MONTHS = {
+  tr: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+  en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  nl: ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],
+  fr: ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+  es: ['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],
+  'pt-BR': ['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'],
+};
+
+const PRESENT_WORD = {
+  tr: 'Devam Ediyor',
+  en: 'Present',
+  nl: 'Heden',
+  fr: 'Présent',
+  es: 'Presente',
+  'pt-BR': 'Atual',
+};
+
+// Terminal line "types" stay fixed across languages; only text changes.
+const TERMINAL_TYPES = ['prompt','out','prompt','out','prompt','out','ok'];
+
+const TERMINAL_TEXT = {
+  tr: [
+    '$ whoami',
+    '→ İbrahim Kaya — Kıdemli Test Otomasyon Mühendisi',
+    '$ cat career.log',
+    '→ 14+ yıl · e-ticaret, telekom, fintek',
+    '$ run test-suite --scope=career',
+    '→ 6 senaryo çalıştırıldı, 6 başarılı',
+    '✓ BUILD: PASSING',
+  ],
+  en: [
+    '$ whoami',
+    '→ İbrahim Kaya — Senior Test Automation Engineer',
+    '$ cat career.log',
+    '→ 14+ years · e-commerce, telecom, fintech',
+    '$ run test-suite --scope=career',
+    '→ 6 scenarios run, 6 passed',
+    '✓ BUILD: PASSING',
+  ],
+  nl: [
+    '$ whoami',
+    '→ İbrahim Kaya — Senior Test Automation Engineer',
+    '$ cat career.log',
+    '→ 14+ jaar · e-commerce, telecom, fintech',
+    '$ run test-suite --scope=career',
+    "→ 6 scenario's uitgevoerd, 6 geslaagd",
+    '✓ BUILD: PASSING',
+  ],
+  fr: [
+    '$ whoami',
+    '→ İbrahim Kaya — Ingénieur Senior en Automatisation de Tests',
+    '$ cat career.log',
+    '→ 14+ ans · e-commerce, télécom, fintech',
+    '$ run test-suite --scope=career',
+    '→ 6 scénarios exécutés, 6 réussis',
+    '✓ BUILD: PASSING',
+  ],
+  es: [
+    '$ whoami',
+    '→ İbrahim Kaya — Ingeniero Senior de Automatización de Pruebas',
+    '$ cat career.log',
+    '→ 14+ años · comercio electrónico, telecom, fintech',
+    '$ run test-suite --scope=career',
+    '→ 6 escenarios ejecutados, 6 superados',
+    '✓ BUILD: PASSING',
+  ],
+  'pt-BR': [
+    '$ whoami',
+    '→ İbrahim Kaya — Engenheiro Sênior de Automação de Testes',
+    '$ cat career.log',
+    '→ 14+ anos · e-commerce, telecom, fintech',
+    '$ run test-suite --scope=career',
+    '→ 6 cenários executados, 6 aprovados',
+    '✓ BUILD: PASSING',
+  ],
+};
+
+const translations = {
+
+tr: {
+  'nav.about': 'Hakkımda', 'nav.experience': 'Deneyim', 'nav.skills': 'Yetenekler',
+  'nav.education': 'Eğitim', 'nav.contact': 'İletişim', 'nav.status': 'Müsait',
+
+  'hero.eyebrow': '@software-test-engineer · İstanbul, Türkiye',
+  'hero.role': 'Kıdemli Test Otomasyon Mühendisi',
+  'hero.desc': '14+ yıldır e-ticaret, telekom ve fintek alanlarında yazılımların doğru çalıştığını kanıtlayan test senaryoları yazıyor, otomasyon çatıları kuruyor ve ekiplere bu işi öğretiyorum.',
+  'hero.cta1': 'Deneyimi Gör', 'hero.cta2': 'İletişime Geç',
+  'hero.stat1': 'Yıl Deneyim', 'hero.stat2': 'Şirket / Ekip', 'hero.stat3': 'Araç & Teknoloji', 'hero.stat4': 'Dil Seçeneği',
+
+  'about.title': 'Kaliteyi ölçülebilir kılmak',
+  'about.text': 'Kalite güvencesi ve yazılım testinde 14 yılı aşkın deneyime sahip, detaylara önem veren bir Test Mühendisiyim. Manuel ve otomatik testler için test planlama, senaryo tasarımı ve test yürütme konusunda uzmanım; çalışma alanlarım arasında e-ticaret, telekom ve fintek yer alıyor. Hataları tespit edip belgelemek, çözüme kadar takip etmek ve ürün kalitesini güvence altına almak günlük işimin merkezinde. Çapraz fonksiyonlu ekiplerle birlikte çalışarak yüksek kaliteli yazılım ürünleri teslim ediyor, junior mühendislere birebir mentorluk yaparak test otomasyonunu profesyonel bir disiplin olarak öğretiyorum.',
+  'about.langLabel': 'Konuştuğum Diller', 'about.linksLabel': 'Bağlantılar',
+  'about.lang1': 'Türkçe', 'about.lang2': 'İngilizce', 'about.lang3': 'Hollandaca',
+
+  'experience.title': 'Test çalıştırma günlüğü',
+  'experience.sub': 'En yeniden en eskiye, kariyerimdeki her rol bir test kaydı gibi.',
+
+  'exp.c1.role': 'Kıdemli Test Otomasyon Mühendisi', 'exp.c1.meta': 'SoftPOS Uygulama Ekibi · İstanbul',
+  'exp.c1.b1': '"SoftPOS" projesinin test otomasyonunu sıfırdan kurup bakımını üstlendi.',
+  'exp.c1.b2': 'Windows, MacOS, Linux ve Ubuntu ortamlarında test altyapısı işletti.',
+  'exp.c1.b3': 'Pair programming ve birebir mentorluklarla junior mühendislere otomasyon öğretti.',
+
+  'exp.c2.role': 'Kıdemli Yazılım Test Otomasyon Mühendisi', 'exp.c2.meta': 'Mobil ve Web Test Otomasyon Ekibi · İstanbul',
+  'exp.c2.b1': 'Dijital Pazarlama, Online Self-Servis, CRM ve PRM sistemleri için Vodafone projelerinin test otomasyonunu tamamladı.',
+  'exp.c2.b2': 'Agile scrum ritüellerine (planlama, refinement, review, retrospektif) aktif katıldı.',
+  'exp.c2.b3': 'Junior mühendislere pair programming ile otomasyon mühendisliği öğretti.',
+
+  'exp.c3.role': 'Yazılım QA Lead', 'exp.c3.meta': 'Payment Squad, Digital Asset Tribe · İstanbul',
+  'exp.c3.b1': 'API backend (mikroservisler), web ("Online Self-Servis") ve mobil ("Vodafone Yanımda") için test senaryoları tasarlayıp hata raporladı.',
+  'exp.c3.b2': "Payment Systems Squad'da \"Vodafone Yanımda\" ve \"Online Self-Servis\" projelerini başarıyla hayata geçirdi.",
+  'exp.c3.b3': 'Pair testing ile junior mühendislere test disiplinini öğretti.',
+
+  'exp.c4.role': 'Kıdemli Yazılım Test Mühendisi', 'exp.c4.meta': 'İstanbul',
+  'exp.c4.b1': 'Siebel CRM sistemi için test senaryoları oluşturdu, testleri yürüttü ve hataları raporladı.',
+  'exp.c4.b2': 'Teknik dokümantasyondan test senaryoları üretti.',
+  'exp.c4.b3': 'Daily standup, sprint planlama, refinement ve retrospektiflere düzenli katıldı.',
+
+  'exp.c5.role': 'Yazılım Test Mühendisi', 'exp.c5.meta': 'Focus on Channel · İstanbul',
+  'exp.c5.b1': '"Focus on Channel" için test senaryoları oluşturdu, testleri yürüttü ve hata raporladı.',
+  'exp.c5.b2': 'Geliştirme ekibiyle birlikte yeni özelliklerin başarıyla hayata geçirilmesine katkı sağladı.',
+
+  'exp.c6.role': 'Yazılım Test Mühendisi', 'exp.c6.meta': 'Çağrı Merkezi Ürünleri · İstanbul',
+  'exp.c6.b1': 'Çağrı merkezi ürünleri için test senaryoları oluşturdu, testleri yürüttü ve hata raporladı.',
+  'exp.c6.b2': 'Test yürütme sonuçlarını belgeledi ve raporladı.',
+
+  'skills.title': 'Araç kutusu',
+  'skills.sub': 'Etiketler Cucumber/Gherkin sözdizimine göre gruplanmıştır — her grup bir test paketi.',
+  'skills.cat1': '@test-otomasyonu', 'skills.cat2': '@diller', 'skills.cat3': '@veritabanlari',
+  'skills.cat4': '@devops-ci-cd', 'skills.cat5': '@qa-proje-yonetimi', 'skills.cat6': '@protokoller',
+
+  'education.title': 'Öğrenim geçmişi',
+  'edu.d1.degree': 'Yüksek Lisans', 'edu.d1.field': 'Yönetim Bilişim Sistemleri',
+  'edu.d2.degree': 'Lisans', 'edu.d2.field': 'İşletme Yönetimi',
+  'edu.d3.degree': 'Önlisans', 'edu.d3.field': 'Bilgisayar Programcılığı',
+  'edu.d4.degree': 'Lise Diploması', 'edu.d4.field': 'Bilgisayar Yazılımı',
+  'city.istanbul': 'İstanbul',
+
+  'contact.title': 'Bir sonraki test paketine geçelim',
+  'contact.sub': 'Yeni bir rol, proje veya sadece bir sohbet için ulaşın — genelde hızlı dönüş yaparım.',
+  'contact.emailLabel': 'E-posta', 'contact.phoneLabel': 'Telefon',
+  'contact.locationLabel': 'Konum', 'contact.locationValue': 'Kağıthane, İstanbul, Türkiye',
+  'contact.linkedinLabel': 'LinkedIn',
+},
+
+en: {
+  'nav.about': 'About', 'nav.experience': 'Experience', 'nav.skills': 'Skills',
+  'nav.education': 'Education', 'nav.contact': 'Contact', 'nav.status': 'Available',
+
+  'hero.eyebrow': '@software-test-engineer · Istanbul, Turkey',
+  'hero.role': 'Senior Test Automation Engineer',
+  'hero.desc': "For 14+ years I've written test scenarios that prove software works as intended, built automation frameworks, and taught this craft to teams across e-commerce, telecom, and fintech.",
+  'hero.cta1': 'View Experience', 'hero.cta2': 'Get in Touch',
+  'hero.stat1': 'Years Experience', 'hero.stat2': 'Companies / Teams', 'hero.stat3': 'Tools & Technologies', 'hero.stat4': 'Languages Available',
+
+  'about.title': 'Making quality measurable',
+  'about.text': 'A detail-oriented Software Test Engineer with 14+ years of experience in quality assurance and software testing. I specialize in test planning, test case design, and test execution across e-commerce, telecom, and fintech. Identifying and documenting defects, tracking issues to resolution, and safeguarding product quality sit at the center of my daily work. I collaborate closely with cross-functional teams to deliver high-quality software, and mentor junior engineers one-on-one to make test automation a professional discipline.',
+  'about.langLabel': 'Languages I Speak', 'about.linksLabel': 'Links',
+  'about.lang1': 'Turkish', 'about.lang2': 'English', 'about.lang3': 'Dutch',
+
+  'experience.title': 'Test execution log',
+  'experience.sub': 'From most recent to oldest, every role in my career reads like a test record.',
+
+  'exp.c1.role': 'Senior Test Automation Engineer', 'exp.c1.meta': 'SoftPOS Application Team · Istanbul',
+  'exp.c1.b1': 'Built the test automation for the "SoftPOS" project from scratch and maintained it.',
+  'exp.c1.b2': 'Operated the test infrastructure across Windows, MacOS, Linux, and Ubuntu environments.',
+  'exp.c1.b3': 'Taught automation to junior engineers through pair programming and one-on-one mentoring.',
+
+  'exp.c2.role': 'Senior Software Test Automation Engineer', 'exp.c2.meta': 'Mobile and Web Test Automation Team · Istanbul',
+  'exp.c2.b1': 'Completed test automation for Vodafone projects covering Digital Marketing, Online Self-Service, CRM, and PRM systems.',
+  'exp.c2.b2': 'Actively took part in agile scrum rituals — planning, refinement, review, and retrospectives.',
+  'exp.c2.b3': 'Taught automation engineering to junior engineers through pair programming.',
+
+  'exp.c3.role': 'Software QA Lead', 'exp.c3.meta': 'Payment Squad, Digital Asset Tribe · Istanbul',
+  'exp.c3.b1': 'Designed test cases and reported defects for the API backend (microservices), web ("Online Self-Service"), and mobile ("Vodafone Yanımda") platforms.',
+  'exp.c3.b2': 'Successfully delivered the "Vodafone Yanımda" and "Online Self-Service" projects within the Payment Systems Squad.',
+  'exp.c3.b3': 'Taught testing discipline to junior engineers through pair testing.',
+
+  'exp.c4.role': 'Senior Software Test Engineer', 'exp.c4.meta': 'Istanbul',
+  'exp.c4.b1': 'Created test cases, executed tests, and reported defects for the Siebel CRM system.',
+  'exp.c4.b2': 'Derived test cases from technical documentation.',
+  'exp.c4.b3': 'Regularly participated in daily standups, sprint planning, refinement, and retrospectives.',
+
+  'exp.c5.role': 'Software Test Engineer', 'exp.c5.meta': 'Focus on Channel · Istanbul',
+  'exp.c5.b1': 'Created test cases, executed tests, and reported defects for "Focus on Channel".',
+  'exp.c5.b2': 'Contributed to the successful delivery of new features alongside the development squad.',
+
+  'exp.c6.role': 'Software Test Engineer', 'exp.c6.meta': 'Call Center Products · Istanbul',
+  'exp.c6.b1': 'Created test cases, executed tests, and reported defects for call center products.',
+  'exp.c6.b2': 'Documented and reported test execution results.',
+
+  'skills.title': 'Toolbox',
+  'skills.sub': 'Tags are grouped Cucumber/Gherkin-style — each group is a test suite.',
+  'skills.cat1': '@test-automation', 'skills.cat2': '@languages', 'skills.cat3': '@databases',
+  'skills.cat4': '@devops-ci-cd', 'skills.cat5': '@qa-project-mgmt', 'skills.cat6': '@protocols',
+
+  'education.title': 'Education history',
+  'edu.d1.degree': "Master's Degree", 'edu.d1.field': 'Management Information Systems',
+  'edu.d2.degree': "Bachelor's Degree", 'edu.d2.field': 'Business Management',
+  'edu.d3.degree': 'Associate Degree', 'edu.d3.field': 'Computer Programming',
+  'edu.d4.degree': 'High School Diploma', 'edu.d4.field': 'Computer Software',
+  'city.istanbul': 'Istanbul',
+
+  'contact.title': "Let's move to the next test suite",
+  'contact.sub': 'Reach out for a new role, a project, or just a chat — I usually reply quickly.',
+  'contact.emailLabel': 'Email', 'contact.phoneLabel': 'Phone',
+  'contact.locationLabel': 'Location', 'contact.locationValue': 'Kağıthane, Istanbul, Turkey',
+  'contact.linkedinLabel': 'LinkedIn',
+},
+
+nl: {
+  'nav.about': 'Over mij', 'nav.experience': 'Ervaring', 'nav.skills': 'Vaardigheden',
+  'nav.education': 'Opleiding', 'nav.contact': 'Contact', 'nav.status': 'Beschikbaar',
+
+  'hero.eyebrow': '@software-test-engineer · Istanbul, Turkije',
+  'hero.role': 'Senior Test Automation Engineer',
+  'hero.desc': 'Al meer dan 14 jaar schrijf ik testscenario\'s die aantonen dat software doet wat hij moet doen, bouw ik automatiseringsraamwerken en leer ik dit vak aan teams binnen e-commerce, telecom en fintech.',
+  'hero.cta1': 'Bekijk ervaring', 'hero.cta2': 'Neem contact op',
+  'hero.stat1': 'Jaar ervaring', 'hero.stat2': 'Bedrijven / Teams', 'hero.stat3': 'Tools & technologieën', 'hero.stat4': 'Beschikbare talen',
+
+  'about.title': 'Kwaliteit meetbaar maken',
+  'about.text': 'Een detailgerichte Software Test Engineer met 14+ jaar ervaring in kwaliteitsborging en softwaretesten. Ik ben gespecialiseerd in testplanning, testgevalontwerp en testuitvoering binnen e-commerce, telecom en fintech. Het opsporen en documenteren van defecten, het opvolgen van issues tot een oplossing, en het bewaken van productkwaliteit staan centraal in mijn dagelijkse werk. Ik werk nauw samen met cross-functionele teams om hoogwaardige software te leveren en begeleid junior engineers persoonlijk om testautomatisering tot een professionele discipline te maken.',
+  'about.langLabel': 'Talen die ik spreek', 'about.linksLabel': 'Links',
+  'about.lang1': 'Turks', 'about.lang2': 'Engels', 'about.lang3': 'Nederlands',
+
+  'experience.title': 'Testuitvoeringslogboek',
+  'experience.sub': 'Van meest recent naar oudst leest elke rol in mijn carrière als een testrecord.',
+
+  'exp.c1.role': 'Senior Test Automation Engineer', 'exp.c1.meta': 'SoftPOS-applicatieteam · Istanbul',
+  'exp.c1.b1': 'Bouwde de testautomatisering voor het "SoftPOS"-project vanaf nul op en onderhield deze.',
+  'exp.c1.b2': 'Beheerde de testinfrastructuur op Windows-, MacOS-, Linux- en Ubuntu-omgevingen.',
+  'exp.c1.b3': 'Leerde junior engineers automatisering aan via pair programming en persoonlijke begeleiding.',
+
+  'exp.c2.role': 'Senior Software Test Automation Engineer', 'exp.c2.meta': 'Mobile & Web Testautomatiseringsteam · Istanbul',
+  'exp.c2.b1': 'Voltooide de testautomatisering voor Vodafone-projecten binnen Digital Marketing, Online Self-Service, CRM en PRM.',
+  'exp.c2.b2': 'Nam actief deel aan agile scrumrituelen: planning, refinement, review en retrospectives.',
+  'exp.c2.b3': 'Leerde junior engineers automatiseringsengineering via pair programming.',
+
+  'exp.c3.role': 'Software QA Lead', 'exp.c3.meta': 'Payment Squad, Digital Asset Tribe · Istanbul',
+  'exp.c3.b1': 'Ontwierp testgevallen en rapporteerde defecten voor de API-backend (microservices), web ("Online Self-Service") en mobiel ("Vodafone Yanımda").',
+  'exp.c3.b2': 'Leverde de projecten "Vodafone Yanımda" en "Online Self-Service" succesvol op binnen de Payment Systems Squad.',
+  'exp.c3.b3': 'Leerde junior engineers testdiscipline aan via pair testing.',
+
+  'exp.c4.role': 'Senior Software Test Engineer', 'exp.c4.meta': 'Istanbul',
+  'exp.c4.b1': 'Stelde testgevallen op, voerde tests uit en rapporteerde defecten voor het Siebel CRM-systeem.',
+  'exp.c4.b2': 'Leidde testgevallen af uit technische documentatie.',
+  'exp.c4.b3': 'Nam regelmatig deel aan daily standups, sprintplanning, refinement en retrospectives.',
+
+  'exp.c5.role': 'Software Test Engineer', 'exp.c5.meta': 'Focus on Channel · Istanbul',
+  'exp.c5.b1': 'Stelde testgevallen op, voerde tests uit en rapporteerde defecten voor "Focus on Channel".',
+  'exp.c5.b2': 'Droeg bij aan de succesvolle oplevering van nieuwe features samen met het ontwikkelteam.',
+
+  'exp.c6.role': 'Software Test Engineer', 'exp.c6.meta': 'Callcenterproducten · Istanbul',
+  'exp.c6.b1': 'Stelde testgevallen op, voerde tests uit en rapporteerde defecten voor callcenterproducten.',
+  'exp.c6.b2': 'Documenteerde en rapporteerde testuitvoeringsresultaten.',
+
+  'skills.title': 'Toolbox',
+  'skills.sub': 'Tags zijn gegroepeerd in Cucumber/Gherkin-stijl — elke groep is een testsuite.',
+  'skills.cat1': '@testautomatisering', 'skills.cat2': '@talen', 'skills.cat3': '@databases',
+  'skills.cat4': '@devops-ci-cd', 'skills.cat5': '@qa-projectbeheer', 'skills.cat6': '@protocollen',
+
+  'education.title': 'Opleidingsgeschiedenis',
+  'edu.d1.degree': 'Master', 'edu.d1.field': 'Management Informatiesystemen',
+  'edu.d2.degree': 'Bachelor', 'edu.d2.field': 'Bedrijfsmanagement',
+  'edu.d3.degree': 'Associate Degree', 'edu.d3.field': 'Computerprogrammering',
+  'edu.d4.degree': 'Middelbareschooldiploma', 'edu.d4.field': 'Computersoftware',
+  'city.istanbul': 'Istanbul',
+
+  'contact.title': 'Naar de volgende testsuite',
+  'contact.sub': 'Neem contact op voor een nieuwe rol, een project, of gewoon een gesprek — ik reageer meestal snel.',
+  'contact.emailLabel': 'E-mail', 'contact.phoneLabel': 'Telefoon',
+  'contact.locationLabel': 'Locatie', 'contact.locationValue': 'Kağıthane, Istanbul, Turkije',
+  'contact.linkedinLabel': 'LinkedIn',
+},
+
+fr: {
+  'nav.about': 'À propos', 'nav.experience': 'Expérience', 'nav.skills': 'Compétences',
+  'nav.education': 'Formation', 'nav.contact': 'Contact', 'nav.status': 'Disponible',
+
+  'hero.eyebrow': '@software-test-engineer · Istanbul, Turquie',
+  'hero.role': 'Ingénieur Senior en Automatisation de Tests',
+  'hero.desc': "Depuis plus de 14 ans, j'écris des scénarios de test qui prouvent que les logiciels fonctionnent comme prévu, je construis des frameworks d'automatisation et je transmets ce métier à des équipes dans l'e-commerce, les télécoms et la fintech.",
+  'hero.cta1': "Voir l'expérience", 'hero.cta2': 'Me contacter',
+  'hero.stat1': "Ans d'expérience", 'hero.stat2': 'Entreprises / Équipes', 'hero.stat3': 'Outils & technologies', 'hero.stat4': 'Langues disponibles',
+
+  'about.title': 'Rendre la qualité mesurable',
+  'about.text': "Ingénieur Test Logiciel rigoureux avec plus de 14 ans d'expérience en assurance qualité et test logiciel. Je me spécialise dans la planification des tests, la conception de scénarios de test et leur exécution dans les domaines de l'e-commerce, des télécoms et de la fintech. Identifier et documenter les anomalies, suivre leur résolution et garantir la qualité du produit sont au cœur de mon travail quotidien. Je collabore étroitement avec des équipes pluridisciplinaires pour livrer des logiciels de haute qualité, et j'accompagne individuellement des ingénieurs juniors pour faire de l'automatisation des tests une discipline professionnelle.",
+  'about.langLabel': 'Langues parlées', 'about.linksLabel': 'Liens',
+  'about.lang1': 'Turc', 'about.lang2': 'Anglais', 'about.lang3': 'Néerlandais',
+
+  'experience.title': "Journal d'exécution des tests",
+  'experience.sub': 'Du plus récent au plus ancien, chaque rôle de ma carrière se lit comme un enregistrement de test.',
+
+  'exp.c1.role': 'Ingénieur Senior en Automatisation de Tests', 'exp.c1.meta': 'Équipe application SoftPOS · Istanbul',
+  'exp.c1.b1': "A conçu de A à Z l'automatisation des tests du projet « SoftPOS » et en a assuré la maintenance.",
+  'exp.c1.b2': "A géré l'infrastructure de test sur des environnements Windows, MacOS, Linux et Ubuntu.",
+  'exp.c1.b3': "A formé des ingénieurs juniors à l'automatisation via le pair programming et le mentorat individuel.",
+
+  'exp.c2.role': "Ingénieur Senior en Automatisation des Tests Logiciels", 'exp.c2.meta': "Équipe d'automatisation des tests mobile et web · Istanbul",
+  'exp.c2.b1': "A finalisé l'automatisation des tests pour des projets Vodafone couvrant le marketing digital, le libre-service en ligne, le CRM et le PRM.",
+  'exp.c2.b2': 'A participé activement aux rituels agile scrum : planification, refinement, review et rétrospectives.',
+  'exp.c2.b3': "A enseigné l'ingénierie d'automatisation à des ingénieurs juniors via le pair programming.",
+
+  'exp.c3.role': 'QA Lead Logiciel', 'exp.c3.meta': 'Payment Squad, Digital Asset Tribe · Istanbul',
+  'exp.c3.b1': "A conçu des scénarios de test et signalé des anomalies pour le backend API (microservices), le web (« Online Self-Service ») et le mobile (« Vodafone Yanımda »).",
+  'exp.c3.b2': 'A livré avec succès les projets « Vodafone Yanımda » et « Online Self-Service » au sein du Payment Systems Squad.',
+  'exp.c3.b3': 'A enseigné la discipline du test à des ingénieurs juniors via le pair testing.',
+
+  'exp.c4.role': 'Ingénieur Senior en Test Logiciel', 'exp.c4.meta': 'Istanbul',
+  'exp.c4.b1': 'A créé des scénarios de test, exécuté les tests et signalé les anomalies du système Siebel CRM.',
+  'exp.c4.b2': 'A élaboré des scénarios de test à partir de la documentation technique.',
+  'exp.c4.b3': 'A participé régulièrement aux daily standups, à la planification de sprint, au refinement et aux rétrospectives.',
+
+  'exp.c5.role': 'Ingénieur Test Logiciel', 'exp.c5.meta': 'Focus on Channel · Istanbul',
+  'exp.c5.b1': 'A créé des scénarios de test, exécuté les tests et signalé les anomalies pour « Focus on Channel ».',
+  'exp.c5.b2': "A contribué à la livraison réussie de nouvelles fonctionnalités avec l'équipe de développement.",
+
+  'exp.c6.role': 'Ingénieur Test Logiciel', 'exp.c6.meta': "Produits centre d'appels · Istanbul",
+  'exp.c6.b1': "A créé des scénarios de test, exécuté les tests et signalé les anomalies pour des produits de centre d'appels.",
+  'exp.c6.b2': "A documenté et communiqué les résultats d'exécution des tests.",
+
+  'skills.title': 'Boîte à outils',
+  'skills.sub': 'Les tags sont regroupés façon Cucumber/Gherkin — chaque groupe est une suite de tests.',
+  'skills.cat1': '@automatisation-tests', 'skills.cat2': '@langages', 'skills.cat3': '@bases-de-donnees',
+  'skills.cat4': '@devops-ci-cd', 'skills.cat5': '@gestion-qa-projet', 'skills.cat6': '@protocoles',
+
+  'education.title': 'Parcours académique',
+  'edu.d1.degree': 'Master', 'edu.d1.field': "Systèmes d'Information de Gestion",
+  'edu.d2.degree': 'Licence', 'edu.d2.field': "Gestion d'Entreprise",
+  'edu.d3.degree': 'Diplôme Associé', 'edu.d3.field': 'Programmation Informatique',
+  'edu.d4.degree': "Diplôme d'études secondaires", 'edu.d4.field': 'Logiciel Informatique',
+  'city.istanbul': 'Istanbul',
+
+  'contact.title': 'Passons à la prochaine suite de tests',
+  'contact.sub': 'Contactez-moi pour un nouveau poste, un projet, ou simplement discuter — je réponds généralement vite.',
+  'contact.emailLabel': 'E-mail', 'contact.phoneLabel': 'Téléphone',
+  'contact.locationLabel': 'Localisation', 'contact.locationValue': 'Kağıthane, Istanbul, Turquie',
+  'contact.linkedinLabel': 'LinkedIn',
+},
+
+es: {
+  'nav.about': 'Acerca de', 'nav.experience': 'Experiencia', 'nav.skills': 'Habilidades',
+  'nav.education': 'Educación', 'nav.contact': 'Contacto', 'nav.status': 'Disponible',
+
+  'hero.eyebrow': '@software-test-engineer · Estambul, Turquía',
+  'hero.role': 'Ingeniero Senior de Automatización de Pruebas',
+  'hero.desc': 'Desde hace más de 14 años escribo escenarios de prueba que demuestran que el software funciona como debe, construyo frameworks de automatización y enseño este oficio a equipos de comercio electrónico, telecomunicaciones y fintech.',
+  'hero.cta1': 'Ver experiencia', 'hero.cta2': 'Contactar',
+  'hero.stat1': 'Años de experiencia', 'hero.stat2': 'Empresas / Equipos', 'hero.stat3': 'Herramientas y tecnologías', 'hero.stat4': 'Idiomas disponibles',
+
+  'about.title': 'Hacer que la calidad sea medible',
+  'about.text': 'Ingeniero de Pruebas de Software meticuloso con más de 14 años de experiencia en aseguramiento de calidad y pruebas de software. Me especializo en la planificación de pruebas, el diseño de casos de prueba y su ejecución en los ámbitos de comercio electrónico, telecomunicaciones y fintech. Identificar y documentar defectos, dar seguimiento a su resolución y salvaguardar la calidad del producto son el centro de mi trabajo diario. Colaboro estrechamente con equipos multifuncionales para entregar software de alta calidad y guío de forma individual a ingenieros junior para convertir la automatización de pruebas en una disciplina profesional.',
+  'about.langLabel': 'Idiomas que hablo', 'about.linksLabel': 'Enlaces',
+  'about.lang1': 'Turco', 'about.lang2': 'Inglés', 'about.lang3': 'Neerlandés',
+
+  'experience.title': 'Registro de ejecución de pruebas',
+  'experience.sub': 'De lo más reciente a lo más antiguo, cada rol de mi carrera se lee como un registro de prueba.',
+
+  'exp.c1.role': 'Ingeniero Senior de Automatización de Pruebas', 'exp.c1.meta': 'Equipo de aplicación SoftPOS · Estambul',
+  'exp.c1.b1': 'Creó desde cero la automatización de pruebas del proyecto "SoftPOS" y se encargó de su mantenimiento.',
+  'exp.c1.b2': 'Gestionó la infraestructura de pruebas en entornos Windows, MacOS, Linux y Ubuntu.',
+  'exp.c1.b3': 'Enseñó automatización a ingenieros junior mediante pair programming y mentoría individual.',
+
+  'exp.c2.role': 'Ingeniero Senior de Automatización de Pruebas de Software', 'exp.c2.meta': 'Equipo de automatización de pruebas móvil y web · Estambul',
+  'exp.c2.b1': 'Completó la automatización de pruebas de proyectos de Vodafone en Marketing Digital, Autoservicio en Línea, CRM y PRM.',
+  'exp.c2.b2': 'Participó activamente en los rituales ágiles de scrum: planificación, refinamiento, revisión y retrospectivas.',
+  'exp.c2.b3': 'Enseñó ingeniería de automatización a ingenieros junior mediante pair programming.',
+
+  'exp.c3.role': 'Líder de QA de Software', 'exp.c3.meta': 'Payment Squad, Digital Asset Tribe · Estambul',
+  'exp.c3.b1': 'Diseñó casos de prueba e informó defectos para el backend de API (microservicios), la web ("Online Self-Service") y la app móvil ("Vodafone Yanımda").',
+  'exp.c3.b2': 'Entregó con éxito los proyectos "Vodafone Yanımda" y "Online Self-Service" dentro del Payment Systems Squad.',
+  'exp.c3.b3': 'Enseñó disciplina de pruebas a ingenieros junior mediante pair testing.',
+
+  'exp.c4.role': 'Ingeniero Senior de Pruebas de Software', 'exp.c4.meta': 'Estambul',
+  'exp.c4.b1': 'Creó casos de prueba, ejecutó pruebas e informó defectos del sistema Siebel CRM.',
+  'exp.c4.b2': 'Elaboró casos de prueba a partir de la documentación técnica.',
+  'exp.c4.b3': 'Participó regularmente en daily standups, planificación de sprints, refinamiento y retrospectivas.',
+
+  'exp.c5.role': 'Ingeniero de Pruebas de Software', 'exp.c5.meta': 'Focus on Channel · Estambul',
+  'exp.c5.b1': 'Creó casos de prueba, ejecutó pruebas e informó defectos para "Focus on Channel".',
+  'exp.c5.b2': 'Contribuyó a la entrega exitosa de nuevas funcionalidades junto al equipo de desarrollo.',
+
+  'exp.c6.role': 'Ingeniero de Pruebas de Software', 'exp.c6.meta': 'Productos de centro de llamadas · Estambul',
+  'exp.c6.b1': 'Creó casos de prueba, ejecutó pruebas e informó defectos de productos de centro de llamadas.',
+  'exp.c6.b2': 'Documentó e informó los resultados de ejecución de pruebas.',
+
+  'skills.title': 'Caja de herramientas',
+  'skills.sub': 'Las etiquetas están agrupadas al estilo Cucumber/Gherkin — cada grupo es un conjunto de pruebas.',
+  'skills.cat1': '@automatizacion-pruebas', 'skills.cat2': '@lenguajes', 'skills.cat3': '@bases-de-datos',
+  'skills.cat4': '@devops-ci-cd', 'skills.cat5': '@gestion-qa-proyecto', 'skills.cat6': '@protocolos',
+
+  'education.title': 'Historial académico',
+  'edu.d1.degree': 'Maestría', 'edu.d1.field': 'Sistemas de Información Gerencial',
+  'edu.d2.degree': 'Licenciatura', 'edu.d2.field': 'Administración de Empresas',
+  'edu.d3.degree': 'Grado Asociado', 'edu.d3.field': 'Programación de Computadoras',
+  'edu.d4.degree': 'Diploma de Bachillerato', 'edu.d4.field': 'Software de Computadoras',
+  'city.istanbul': 'Estambul',
+
+  'contact.title': 'Pasemos al siguiente conjunto de pruebas',
+  'contact.sub': 'Escríbeme para un nuevo puesto, un proyecto o simplemente para charlar — normalmente respondo rápido.',
+  'contact.emailLabel': 'Correo electrónico', 'contact.phoneLabel': 'Teléfono',
+  'contact.locationLabel': 'Ubicación', 'contact.locationValue': 'Kağıthane, Estambul, Turquía',
+  'contact.linkedinLabel': 'LinkedIn',
+},
+
+'pt-BR': {
+  'nav.about': 'Sobre mim', 'nav.experience': 'Experiência', 'nav.skills': 'Habilidades',
+  'nav.education': 'Formação', 'nav.contact': 'Contato', 'nav.status': 'Disponível',
+
+  'hero.eyebrow': '@software-test-engineer · Istambul, Turquia',
+  'hero.role': 'Engenheiro Sênior de Automação de Testes',
+  'hero.desc': 'Há mais de 14 anos escrevo cenários de teste que comprovam que o software funciona como deveria, construo frameworks de automação e ensino essa disciplina a equipes de e-commerce, telecom e fintech.',
+  'hero.cta1': 'Ver experiência', 'hero.cta2': 'Entrar em contato',
+  'hero.stat1': 'Anos de experiência', 'hero.stat2': 'Empresas / Equipes', 'hero.stat3': 'Ferramentas e tecnologias', 'hero.stat4': 'Idiomas disponíveis',
+
+  'about.title': 'Tornar a qualidade mensurável',
+  'about.text': 'Engenheiro de Testes de Software detalhista, com mais de 14 anos de experiência em garantia de qualidade e testes de software. Sou especializado em planejamento de testes, design de casos de teste e execução em e-commerce, telecom e fintech. Identificar e documentar defeitos, acompanhar issues até a resolução e proteger a qualidade do produto estão no centro do meu trabalho diário. Colaboro de perto com equipes multifuncionais para entregar software de alta qualidade e oriento engenheiros juniores individualmente para transformar a automação de testes em uma disciplina profissional.',
+  'about.langLabel': 'Idiomas que falo', 'about.linksLabel': 'Links',
+  'about.lang1': 'Turco', 'about.lang2': 'Inglês', 'about.lang3': 'Holandês',
+
+  'experience.title': 'Registro de execução de testes',
+  'experience.sub': 'Do mais recente ao mais antigo, cada função da minha carreira é como um registro de teste.',
+
+  'exp.c1.role': 'Engenheiro Sênior de Automação de Testes', 'exp.c1.meta': 'Equipe de aplicação SoftPOS · Istambul',
+  'exp.c1.b1': 'Criou do zero a automação de testes do projeto "SoftPOS" e cuidou de sua manutenção.',
+  'exp.c1.b2': 'Operou a infraestrutura de testes em ambientes Windows, MacOS, Linux e Ubuntu.',
+  'exp.c1.b3': 'Ensinou automação a engenheiros juniores por meio de pair programming e mentoria individual.',
+
+  'exp.c2.role': 'Engenheiro Sênior de Automação de Testes de Software', 'exp.c2.meta': 'Equipe de automação de testes mobile e web · Istambul',
+  'exp.c2.b1': 'Concluiu a automação de testes de projetos da Vodafone em Marketing Digital, Autoatendimento Online, CRM e PRM.',
+  'exp.c2.b2': 'Participou ativamente dos rituais ágeis de scrum: planejamento, refinamento, review e retrospectivas.',
+  'exp.c2.b3': 'Ensinou engenharia de automação a engenheiros juniores por meio de pair programming.',
+
+  'exp.c3.role': 'Líder de QA de Software', 'exp.c3.meta': 'Payment Squad, Digital Asset Tribe · Istambul',
+  'exp.c3.b1': 'Projetou casos de teste e reportou defeitos para o backend de API (microsserviços), web ("Online Self-Service") e mobile ("Vodafone Yanımda").',
+  'exp.c3.b2': 'Entregou com sucesso os projetos "Vodafone Yanımda" e "Online Self-Service" dentro do Payment Systems Squad.',
+  'exp.c3.b3': 'Ensinou disciplina de testes a engenheiros juniores por meio de pair testing.',
+
+  'exp.c4.role': 'Engenheiro Sênior de Testes de Software', 'exp.c4.meta': 'Istambul',
+  'exp.c4.b1': 'Criou casos de teste, executou testes e reportou defeitos do sistema Siebel CRM.',
+  'exp.c4.b2': 'Elaborou casos de teste a partir da documentação técnica.',
+  'exp.c4.b3': 'Participou regularmente de daily standups, planejamento de sprint, refinamento e retrospectivas.',
+
+  'exp.c5.role': 'Engenheiro de Testes de Software', 'exp.c5.meta': 'Focus on Channel · Istambul',
+  'exp.c5.b1': 'Criou casos de teste, executou testes e reportou defeitos para "Focus on Channel".',
+  'exp.c5.b2': 'Contribuiu para a entrega bem-sucedida de novas funcionalidades junto à equipe de desenvolvimento.',
+
+  'exp.c6.role': 'Engenheiro de Testes de Software', 'exp.c6.meta': 'Produtos de call center · Istambul',
+  'exp.c6.b1': 'Criou casos de teste, executou testes e reportou defeitos de produtos de call center.',
+  'exp.c6.b2': 'Documentou e reportou os resultados da execução dos testes.',
+
+  'skills.title': 'Caixa de ferramentas',
+  'skills.sub': 'As tags são agrupadas no estilo Cucumber/Gherkin — cada grupo é uma suíte de testes.',
+  'skills.cat1': '@automacao-testes', 'skills.cat2': '@linguagens', 'skills.cat3': '@bancos-de-dados',
+  'skills.cat4': '@devops-ci-cd', 'skills.cat5': '@gestao-qa-projeto', 'skills.cat6': '@protocolos',
+
+  'education.title': 'Histórico acadêmico',
+  'edu.d1.degree': 'Mestrado', 'edu.d1.field': 'Sistemas de Informação Gerencial',
+  'edu.d2.degree': 'Bacharelado', 'edu.d2.field': 'Gestão de Negócios',
+  'edu.d3.degree': 'Grau de Associado', 'edu.d3.field': 'Programação de Computadores',
+  'edu.d4.degree': 'Diploma do Ensino Médio', 'edu.d4.field': 'Software de Computador',
+  'city.istanbul': 'Istambul',
+
+  'contact.title': 'Vamos para a próxima suíte de testes',
+  'contact.sub': 'Entre em contato para uma nova vaga, um projeto ou apenas para conversar — costumo responder rápido.',
+  'contact.emailLabel': 'E-mail', 'contact.phoneLabel': 'Telefone',
+  'contact.locationLabel': 'Localização', 'contact.locationValue': 'Kağıthane, Istambul, Turquia',
+  'contact.linkedinLabel': 'LinkedIn',
+},
+
+};
+
+</script>
+<script>
+// ===== Mobile nav toggle =====
+const navToggle = document.getElementById('navToggle');
+const dock = document.getElementById('dock');
+
+navToggle.addEventListener('click', () => {
+  const open = dock.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+dock.querySelectorAll('.dock-link').forEach(link => {
+  link.addEventListener('click', () => {
+    dock.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// ===== Active section highlight =====
+const links = document.querySelectorAll('.dock-link');
+const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = '#' + entry.target.id;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+sections.forEach(s => { if (s) sectionObserver.observe(s); });
+
+// ===== i18n =====
+let currentLang = 'tr';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let terminalPlayed = false;
+
+function formatDuration(startStr, endStr, lang) {
+  const months = MONTHS[lang] || MONTHS.en;
+  const present = PRESENT_WORD[lang] || PRESENT_WORD.en;
+
+  function fmt(str) {
+    const [y, m] = str.split('-').map(Number);
+    return `${months[m - 1]} ${y}`;
+  }
+
+  const start = fmt(startStr);
+  const end = endStr === 'present' ? present : fmt(endStr);
+  return `${start} — ${end}`;
+}
+
+function applyTranslations(lang) {
+  const dict = translations[lang] || translations.tr;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  document.querySelectorAll('.case-duration[data-start]').forEach(el => {
+    const start = el.getAttribute('data-start');
+    const end = el.getAttribute('data-end');
+    el.textContent = formatDuration(start, end, lang);
+  });
+
+  document.documentElement.lang = lang === 'pt-BR' ? 'pt-BR' : lang;
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+}
+
+function renderTerminalStatic(lang) {
+  const texts = TERMINAL_TEXT[lang] || TERMINAL_TEXT.en;
+  const body = document.getElementById('terminalBody');
+  body.innerHTML = TERMINAL_TYPES.map((type, i) =>
+    `<span class="ln ${type}">${texts[i]}</span>`
+  ).join('');
+}
+
+function typeTerminal(lang) {
+  const texts = TERMINAL_TEXT[lang] || TERMINAL_TEXT.en;
+  const body = document.getElementById('terminalBody');
+  body.innerHTML = '';
+  let li = 0;
+
+  function typeNext() {
+    if (li >= texts.length) {
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      body.appendChild(cursor);
+      return;
+    }
+    const type = TERMINAL_TYPES[li];
+    const text = texts[li];
+    const span = document.createElement('span');
+    span.className = 'ln ' + type;
+    body.appendChild(span);
+
+    let ci = 0;
+    const speed = type === 'prompt' ? 34 : 14;
+
+    function typeChar() {
+      if (ci < text.length) {
+        span.textContent += text[ci];
+        ci++;
+        setTimeout(typeChar, speed);
+      } else {
+        li++;
+        setTimeout(typeNext, type === 'prompt' ? 200 : 380);
+      }
+    }
+    typeChar();
+  }
+  typeNext();
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  applyTranslations(lang);
+  if (terminalPlayed || reduceMotion) {
+    renderTerminalStatic(lang);
+  }
+  // if terminal hasn't played yet, the pending intersection-triggered
+  // typing animation will pick up `currentLang` when it fires.
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setLanguage(btn.getAttribute('data-lang'));
+  });
+});
+
+// initial paint (covers duration formatting even before terminal plays)
+applyTranslations(currentLang);
+
+// ===== Terminal typing animation (plays once, in whichever language is active) =====
+if (reduceMotion) {
+  renderTerminalStatic(currentLang);
+  terminalPlayed = true;
+} else if ('IntersectionObserver' in window) {
+  let started = false;
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !started) {
+        started = true;
+        terminalPlayed = true;
+        typeTerminal(currentLang);
+      }
+    });
+  }, { threshold: 0.3 });
+  heroObserver.observe(document.getElementById('terminal'));
+} else {
+  typeTerminal(currentLang);
+  terminalPlayed = true;
+}
+
+</script>
+</body>
+</html>
