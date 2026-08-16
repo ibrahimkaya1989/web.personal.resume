@@ -74,11 +74,11 @@ main {
 
 .section {
   max-width: var(--max-w);
-  padding: 96px 0 40px;
+  padding: 64px 0 56px;
   border-top: 1px solid var(--border);
 }
 
-.section:first-of-type { border-top: none; }
+.section:first-of-type { border-top: none; padding-top: 56px; }
 
 /* ===== Dock nav ===== */
 .dock {
@@ -204,7 +204,7 @@ main {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 140px 0 80px;
+  padding: 140px 0 48px;
 }
 
 .hero-inner { max-width: var(--max-w); }
@@ -307,7 +307,7 @@ main {
 .btn:hover { transform: translateY(-1px); }
 
 .btn-primary { background: var(--pass); color: #06120E; border-color: var(--pass); font-weight: 600; }
-.btn-primary:hover { background: #5EE8A6; }
+.btn-primary:hover { filter: brightness(1.12); }
 
 .btn-ghost { color: var(--text); }
 .btn-ghost:hover { border-color: var(--pass); color: var(--pass); }
@@ -346,12 +346,12 @@ main {
 /* ===== About ===== */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
   align-items: start;
 }
 
-.about-text { color: var(--text-muted); font-size: 1.02rem; }
+.about-text { color: var(--text-muted); font-size: 1.02rem; max-width: 46ch; margin: 0; }
 
 .about-side { display: flex; flex-direction: column; gap: 20px; }
 
@@ -417,13 +417,13 @@ main {
 .case-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
 .case-list li {
   position: relative;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   color: var(--text-muted);
   font-size: 0.94rem;
 }
 .case-list li::before {
   content: "✓";
-  position: absolute; left: 0; top: 0;
+  position: absolute; inset-inline-start: 0; top: 0;
   color: var(--pass);
   font-size: 0.8rem;
 }
@@ -508,6 +508,34 @@ a.contact-card:hover { border-color: var(--pass); transform: translateY(-2px); }
 }
 .footer-chip { margin-left: 6px; }
 
+/* ===== RTL (Arabic) ===== */
+html[dir="rtl"] .dock {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+html[dir="rtl"] main { margin-left: 0; margin-right: var(--dock-w); }
+
+html[dir="rtl"] .nav-toggle { right: auto; left: 16px; }
+
+html[dir="rtl"] .terminal-title,
+html[dir="rtl"] .case-duration,
+html[dir="rtl"] .lang-btn,
+html[dir="rtl"] .tags span,
+html[dir="rtl"] .contact-value,
+html[dir="rtl"] .edu-year { direction: ltr; unicode-bidi: isolate; }
+
+@media (max-width: 760px) {
+  html[dir="rtl"] .dock {
+    transform: translateX(100%);
+    box-shadow: -20px 0 40px rgba(0,0,0,0.4);
+  }
+  html[dir="rtl"] .dock.open { transform: translateX(0); }
+  html[dir="rtl"] main { margin-right: 0; }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 980px) {
   .about-grid { grid-template-columns: 1fr; }
@@ -527,7 +555,9 @@ a.contact-card:hover { border-color: var(--pass); transform: translateY(-2px); }
   }
   .dock.open { transform: translateX(0); }
   main { margin-left: 0; padding: 0 6vw; }
-  .hero { padding-top: 110px; }
+  .hero { padding-top: 110px; padding-bottom: 32px; }
+  .section { padding: 40px 0 40px; }
+  .section:first-of-type { padding-top: 40px; }
   .hero-stats { grid-template-columns: repeat(2, auto); row-gap: 24px; }
   .contact-grid { grid-template-columns: 1fr; }
 }
@@ -559,6 +589,7 @@ a.contact-card:hover { border-color: var(--pass); transform: translateY(-2px); }
     <button class="lang-btn" data-lang="fr" title="Français">FR</button>
     <button class="lang-btn" data-lang="es" title="Español">ES</button>
     <button class="lang-btn" data-lang="pt-BR" title="Português (Brasil)">PT</button>
+    <button class="lang-btn" data-lang="ar" title="العربية">AR</button>
   </div>
 
   <a class="dock-status" href="#iletisim">
@@ -872,6 +903,7 @@ const MONTHS = {
   fr: ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
   es: ['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],
   'pt-BR': ['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'],
+  ar: ['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],
 };
 
 const PRESENT_WORD = {
@@ -881,6 +913,7 @@ const PRESENT_WORD = {
   fr: 'Présent',
   es: 'Presente',
   'pt-BR': 'Atual',
+  ar: 'حتى الآن',
 };
 
 // Terminal line "types" stay fixed across languages; only text changes.
@@ -939,6 +972,15 @@ const TERMINAL_TEXT = {
     '→ 14+ anos · e-commerce, telecom, fintech',
     '$ run test-suite --scope=career',
     '→ 6 cenários executados, 6 aprovados',
+    '✓ BUILD: PASSING',
+  ],
+  ar: [
+    '$ whoami',
+    '→ إبراهيم كايا — مهندس أول لأتمتة الاختبارات',
+    '$ cat career.log',
+    '→ أكثر من 14 عامًا · تجارة إلكترونية، اتصالات، تقنية مالية',
+    '$ run test-suite --scope=career',
+    '→ تم تنفيذ 6 سيناريوهات، ونجحت 6',
     '✓ BUILD: PASSING',
   ],
 };
@@ -1335,10 +1377,95 @@ es: {
   'contact.linkedinLabel': 'LinkedIn',
 },
 
+ar: {
+  'nav.about': 'نبذة عني', 'nav.experience': 'الخبرة', 'nav.skills': 'المهارات',
+  'nav.education': 'التعليم', 'nav.contact': 'تواصل', 'nav.status': 'متاح',
+
+  'hero.eyebrow': '@software-test-engineer · إسطنبول، تركيا',
+  'hero.role': 'مهندس أول لأتمتة الاختبارات',
+  'hero.desc': 'منذ أكثر من 14 عامًا، أكتب سيناريوهات اختبار تثبت أن البرمجيات تعمل كما هو متوقع، وأبني أطر عمل للأتمتة، وأعلّم هذه المهنة لفرق العمل في التجارة الإلكترونية والاتصالات والتقنية المالية.',
+  'hero.cta1': 'عرض الخبرة', 'hero.cta2': 'تواصل معي',
+  'hero.stat1': 'سنوات الخبرة', 'hero.stat2': 'شركات / فرق', 'hero.stat3': 'أدوات وتقنيات', 'hero.stat4': 'اللغات المتاحة',
+
+  'about.title': 'جعل الجودة قابلة للقياس',
+  'about.text': 'مهندس اختبار برمجيات دقيق يتمتع بخبرة تفوق 14 عامًا في ضمان الجودة واختبار البرمجيات. متخصص في تخطيط الاختبارات وتصميم حالات الاختبار وتنفيذها في مجالات التجارة الإلكترونية والاتصالات والتقنية المالية. يتمحور عملي اليومي حول اكتشاف الأخطاء وتوثيقها، ومتابعتها حتى حلها، وضمان جودة المنتج. أتعاون بشكل وثيق مع فرق متعددة التخصصات لتقديم برمجيات عالية الجودة، وأوجّه المهندسين المبتدئين بشكل فردي لجعل أتمتة الاختبارات تخصصًا احترافيًا.',
+  'about.langLabel': 'اللغات التي أتحدثها', 'about.linksLabel': 'روابط',
+  'about.lang1': 'التركية', 'about.lang2': 'الإنجليزية', 'about.lang3': 'الهولندية',
+
+  'experience.title': 'سجل تنفيذ الاختبارات',
+  'experience.sub': 'من الأحدث إلى الأقدم، كل دور في مسيرتي المهنية يُقرأ كسجل اختبار.',
+
+  'exp.c1.role': 'مهندس أول لأتمتة الاختبارات', 'exp.c1.meta': 'فريق تطبيق SoftPOS · إسطنبول',
+  'exp.c1.b1': 'بنى أتمتة الاختبار لمشروع "SoftPOS" من الصفر وتولى صيانتها.',
+  'exp.c1.b2': 'شغّل البنية التحتية للاختبار على بيئات Windows وMacOS وLinux وUbuntu.',
+  'exp.c1.b3': 'علّم الأتمتة للمهندسين المبتدئين من خلال البرمجة الزوجية والتوجيه الفردي.',
+
+  'exp.c2.role': 'مهندس أول لأتمتة اختبار البرمجيات', 'exp.c2.meta': 'فريق أتمتة اختبار الجوال والويب · إسطنبول',
+  'exp.c2.b1': 'أكمل أتمتة الاختبار لمشاريع Vodafone التي تغطي التسويق الرقمي، والخدمة الذاتية عبر الإنترنت، وأنظمة CRM وPRM.',
+  'exp.c2.b2': 'شارك بفعالية في طقوس Scrum الرشيقة: التخطيط، والتحسين، والمراجعة، والاستعراض الرجعي.',
+  'exp.c2.b3': 'علّم هندسة الأتمتة للمهندسين المبتدئين من خلال البرمجة الزوجية.',
+
+  'exp.c3.role': 'قائد ضمان جودة البرمجيات', 'exp.c3.meta': 'فريق الدفع، Digital Asset Tribe · إسطنبول',
+  'exp.c3.b1': 'صمم حالات اختبار وأبلغ عن الأخطاء للواجهة الخلفية لواجهة برمجة التطبيقات (الخدمات المصغرة)، والويب ("Online Self-Service")، والجوال ("Vodafone Yanımda").',
+  'exp.c3.b2': 'أنجز بنجاح مشروعي "Vodafone Yanımda" و"Online Self-Service" ضمن فريق أنظمة الدفع.',
+  'exp.c3.b3': 'علّم انضباط الاختبار للمهندسين المبتدئين من خلال الاختبار الزوجي.',
+
+  'exp.c4.role': 'مهندس أول اختبار برمجيات', 'exp.c4.meta': 'إسطنبول',
+  'exp.c4.b1': 'أنشأ حالات اختبار، ونفّذ الاختبارات، وأبلغ عن الأخطاء لنظام Siebel CRM.',
+  'exp.c4.b2': 'استخرج حالات الاختبار من الوثائق التقنية.',
+  'exp.c4.b3': 'شارك بانتظام في الاجتماعات اليومية، وتخطيط السبرنت، والتحسين، والاستعراض الرجعي.',
+
+  'exp.c5.role': 'مهندس اختبار برمجيات', 'exp.c5.meta': 'Focus on Channel · إسطنبول',
+  'exp.c5.b1': 'أنشأ حالات اختبار، ونفّذ الاختبارات، وأبلغ عن الأخطاء لمشروع "Focus on Channel".',
+  'exp.c5.b2': 'ساهم في النجاح في تسليم ميزات جديدة إلى جانب فريق التطوير.',
+
+  'exp.c6.role': 'مهندس اختبار برمجيات', 'exp.c6.meta': 'منتجات مركز الاتصال · إسطنبول',
+  'exp.c6.b1': 'أنشأ حالات اختبار، ونفّذ الاختبارات، وأبلغ عن الأخطاء لمنتجات مركز الاتصال.',
+  'exp.c6.b2': 'وثّق وأبلغ عن نتائج تنفيذ الاختبارات.',
+
+  'skills.title': 'صندوق الأدوات',
+  'skills.sub': 'الوسوم مجمّعة على طريقة Cucumber/Gherkin — كل مجموعة هي مجموعة اختبار.',
+  'skills.cat1': '@أتمتة-الاختبار', 'skills.cat2': '@اللغات', 'skills.cat3': '@قواعد-البيانات',
+  'skills.cat4': '@devops-ci-cd', 'skills.cat5': '@إدارة-جودة-المشروع', 'skills.cat6': '@البروتوكولات',
+
+  'education.title': 'المسيرة التعليمية',
+  'edu.d1.degree': 'درجة الماجستير', 'edu.d1.field': 'نظم المعلومات الإدارية',
+  'edu.d2.degree': 'درجة البكالوريوس', 'edu.d2.field': 'إدارة الأعمال',
+  'edu.d3.degree': 'دبلوم عالٍ', 'edu.d3.field': 'برمجة الحاسوب',
+  'edu.d4.degree': 'شهادة الثانوية العامة', 'edu.d4.field': 'برمجيات الحاسوب',
+  'city.istanbul': 'إسطنبول',
+
+  'contact.title': 'لننتقل إلى مجموعة الاختبار التالية',
+  'contact.sub': 'تواصل معي بخصوص وظيفة جديدة، أو مشروع، أو حتى للدردشة — عادةً ما أرد بسرعة.',
+  'contact.emailLabel': 'البريد الإلكتروني',
+  'contact.linkedinLabel': 'LinkedIn',
+},
+
 };
 
 </script>
 <script>
+// ===== Day-of-week accent color =====
+// Yeşil / Siyah / Lacivert / Turkuaz / Bordo / Kahverengi / Mor — cycling through
+// the week (Monday → Sunday). Only the accent ("pass") color changes; the base
+// dark test-report palette stays the same every day.
+const DAY_THEMES = {
+  1: { pass: '#4ADE95', dim: '#1F4A38' }, // Pazartesi — Yeşil
+  2: { pass: '#E7E9EC', dim: '#33383E' }, // Salı — Siyah (monochrome/silver on dark bg)
+  3: { pass: '#6C8CFF', dim: '#1E2A57' }, // Çarşamba — Lacivert
+  4: { pass: '#2DD4BF', dim: '#113A38' }, // Perşembe — Turkuaz
+  5: { pass: '#E5637A', dim: '#4A1620' }, // Cuma — Bordo
+  6: { pass: '#C9A26D', dim: '#3A2A18' }, // Cumartesi — Kahverengi
+  0: { pass: '#B18AFF', dim: '#322254' }, // Pazar — Mor
+};
+
+(function applyDayTheme() {
+  const theme = DAY_THEMES[new Date().getDay()];
+  const root = document.documentElement.style;
+  root.setProperty('--pass', theme.pass);
+  root.setProperty('--pass-dim', theme.dim);
+})();
+
 // ===== Mobile nav toggle =====
 const navToggle = document.getElementById('navToggle');
 const dock = document.getElementById('dock');
@@ -1404,6 +1531,7 @@ function applyTranslations(lang) {
   });
 
   document.documentElement.lang = lang === 'pt-BR' ? 'pt-BR' : lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);

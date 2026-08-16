@@ -1,3 +1,24 @@
+// ===== Day-of-week accent color =====
+// Yeşil / Siyah / Lacivert / Turkuaz / Bordo / Kahverengi / Mor — cycling through
+// the week (Monday → Sunday). Only the accent ("pass") color changes; the base
+// dark test-report palette stays the same every day.
+const DAY_THEMES = {
+  1: { pass: '#4ADE95', dim: '#1F4A38' }, // Pazartesi — Yeşil
+  2: { pass: '#E7E9EC', dim: '#33383E' }, // Salı — Siyah (monochrome/silver on dark bg)
+  3: { pass: '#6C8CFF', dim: '#1E2A57' }, // Çarşamba — Lacivert
+  4: { pass: '#2DD4BF', dim: '#113A38' }, // Perşembe — Turkuaz
+  5: { pass: '#E5637A', dim: '#4A1620' }, // Cuma — Bordo
+  6: { pass: '#C9A26D', dim: '#3A2A18' }, // Cumartesi — Kahverengi
+  0: { pass: '#B18AFF', dim: '#322254' }, // Pazar — Mor
+};
+
+(function applyDayTheme() {
+  const theme = DAY_THEMES[new Date().getDay()];
+  const root = document.documentElement.style;
+  root.setProperty('--pass', theme.pass);
+  root.setProperty('--pass-dim', theme.dim);
+})();
+
 // ===== Mobile nav toggle =====
 const navToggle = document.getElementById('navToggle');
 const dock = document.getElementById('dock');
@@ -63,6 +84,7 @@ function applyTranslations(lang) {
   });
 
   document.documentElement.lang = lang === 'pt-BR' ? 'pt-BR' : lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
