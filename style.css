@@ -64,11 +64,11 @@ main {
 
 .section {
   max-width: var(--max-w);
-  padding: 96px 0 40px;
+  padding: 64px 0 56px;
   border-top: 1px solid var(--border);
 }
 
-.section:first-of-type { border-top: none; }
+.section:first-of-type { border-top: none; padding-top: 56px; }
 
 /* ===== Dock nav ===== */
 .dock {
@@ -194,7 +194,7 @@ main {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 140px 0 80px;
+  padding: 140px 0 48px;
 }
 
 .hero-inner { max-width: var(--max-w); }
@@ -297,7 +297,7 @@ main {
 .btn:hover { transform: translateY(-1px); }
 
 .btn-primary { background: var(--pass); color: #06120E; border-color: var(--pass); font-weight: 600; }
-.btn-primary:hover { background: #5EE8A6; }
+.btn-primary:hover { filter: brightness(1.12); }
 
 .btn-ghost { color: var(--text); }
 .btn-ghost:hover { border-color: var(--pass); color: var(--pass); }
@@ -336,12 +336,12 @@ main {
 /* ===== About ===== */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
   align-items: start;
 }
 
-.about-text { color: var(--text-muted); font-size: 1.02rem; }
+.about-text { color: var(--text-muted); font-size: 1.02rem; max-width: 46ch; margin: 0; }
 
 .about-side { display: flex; flex-direction: column; gap: 20px; }
 
@@ -407,13 +407,13 @@ main {
 .case-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
 .case-list li {
   position: relative;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   color: var(--text-muted);
   font-size: 0.94rem;
 }
 .case-list li::before {
   content: "✓";
-  position: absolute; left: 0; top: 0;
+  position: absolute; inset-inline-start: 0; top: 0;
   color: var(--pass);
   font-size: 0.8rem;
 }
@@ -498,6 +498,34 @@ a.contact-card:hover { border-color: var(--pass); transform: translateY(-2px); }
 }
 .footer-chip { margin-left: 6px; }
 
+/* ===== RTL (Arabic) ===== */
+html[dir="rtl"] .dock {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+html[dir="rtl"] main { margin-left: 0; margin-right: var(--dock-w); }
+
+html[dir="rtl"] .nav-toggle { right: auto; left: 16px; }
+
+html[dir="rtl"] .terminal-title,
+html[dir="rtl"] .case-duration,
+html[dir="rtl"] .lang-btn,
+html[dir="rtl"] .tags span,
+html[dir="rtl"] .contact-value,
+html[dir="rtl"] .edu-year { direction: ltr; unicode-bidi: isolate; }
+
+@media (max-width: 760px) {
+  html[dir="rtl"] .dock {
+    transform: translateX(100%);
+    box-shadow: -20px 0 40px rgba(0,0,0,0.4);
+  }
+  html[dir="rtl"] .dock.open { transform: translateX(0); }
+  html[dir="rtl"] main { margin-right: 0; }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 980px) {
   .about-grid { grid-template-columns: 1fr; }
@@ -517,7 +545,9 @@ a.contact-card:hover { border-color: var(--pass); transform: translateY(-2px); }
   }
   .dock.open { transform: translateX(0); }
   main { margin-left: 0; padding: 0 6vw; }
-  .hero { padding-top: 110px; }
+  .hero { padding-top: 110px; padding-bottom: 32px; }
+  .section { padding: 40px 0 40px; }
+  .section:first-of-type { padding-top: 40px; }
   .hero-stats { grid-template-columns: repeat(2, auto); row-gap: 24px; }
   .contact-grid { grid-template-columns: 1fr; }
 }
